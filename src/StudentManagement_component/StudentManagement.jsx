@@ -75,9 +75,10 @@ function StudentManagement({ theme, onToggleTheme }) {
       });
     } else {
       const randomNumber = Math.floor(100 + Math.random() * 900);
+      // ĐÃ ĐỔI TIỀN TỐ ID TẠI ĐÂY:
       dispatch({
         type: "ADD_STUDENT",
-        payload: { id: `FPT_${randomNumber}`, ...payload },
+        payload: { id: `HOLA_${randomNumber}`, ...payload },
       });
     }
 
@@ -98,11 +99,17 @@ function StudentManagement({ theme, onToggleTheme }) {
 
   const filteredStudents = students.filter((student) => {
     const matchesName = student.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesMajor = majorFilter ? student.major === majorFilter : true;
+    
+    const matchesMajor = majorFilter 
+      ? student.major.toUpperCase() === majorFilter.toUpperCase() 
+      : true;
+      
     return matchesName && matchesMajor;
   });
 
-  const uniqueMajors = Array.from(new Set(students.map((student) => student.major))).sort();
+  const uniqueMajors = Array.from(
+    new Set(students.map((student) => student.major.toUpperCase()))
+  ).sort();
 
   return (
     <>
